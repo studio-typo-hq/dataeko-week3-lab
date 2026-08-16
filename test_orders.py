@@ -1,4 +1,4 @@
-from orders import is_large, total_sugar
+from orders import is_large, total_sugar, discount
 
 
 def test_is_large():
