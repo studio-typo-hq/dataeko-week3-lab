@@ -1,0 +1,25 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - run: pip install -r requirements.txt
+
+      - run: pytest -v --junitxml=report.xml
+
+      - name: Keep the results
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: report.xml

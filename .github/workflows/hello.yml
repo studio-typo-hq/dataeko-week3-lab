@@ -1,0 +1,18 @@
+name: hello
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print where we are
+        run: |
+          echo "runner:  $RUNNER_OS"
+          echo "repo:    $GITHUB_REPOSITORY"
+          echo "branch:  $GITHUB_REF_NAME"
+          echo "trigger: $GITHUB_EVENT_NAME"
+          whoami
+          pwd

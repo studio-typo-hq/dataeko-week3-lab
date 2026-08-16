@@ -1,0 +1,14 @@
+from orders import is_large, total_sugar
+
+
+def test_is_large():
+    assert is_large({"size": "large"}) is True
+    assert is_large({"size": "small"}) is False
+
+
+def test_total_sugar():
+    assert total_sugar([{"sugar": 2}, {"sugar": 3}]) == 5
+
+
+def test_total_sugar_empty():
+    assert total_sugar([]) == 0

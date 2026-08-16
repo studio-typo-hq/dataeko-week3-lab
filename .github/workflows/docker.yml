@@ -1,0 +1,29 @@
+name: docker
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the image
+        run: docker build -t coffee:demo .
+
+      - name: What did we get
+        run: |
+          docker images coffee:demo
+          docker history coffee:demo
+
+      - name: Run it
+        run: docker run --rm coffee:demo
+
+      - name: Build again, unchanged
+        run: docker build -t coffee:demo .
+
+      - name: Touch a late layer, rebuild
+        run: |
+          echo "# a comment" >> orders.py
+          docker build -t coffee:demo2 .
