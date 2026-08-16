@@ -12,3 +12,8 @@ def test_total_sugar():
 
 def test_total_sugar_empty():
     assert total_sugar([]) == 0
+
+
+def test_discount():
+    assert discount({"size": "large", "price": 100}) == 90
+    assert discount({"size": "small", "price": 100}) == 100

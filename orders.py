@@ -7,3 +7,10 @@ def is_large(order):
 
 def total_sugar(orders):
     return sum(o["sugar"] for o in orders)
+
+
+def discount(order):
+    """Large orders get 10% off."""
+    if is_large(order):
+        return order["price"] * 0.9
+    return order["price"]
