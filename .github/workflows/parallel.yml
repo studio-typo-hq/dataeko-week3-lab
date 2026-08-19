@@ -9,11 +9,13 @@ jobs:
       - run: echo "linting..." && sleep 15 && echo done
 
   test:
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - run: echo "testing..." && sleep 15 && echo done
 
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - run: echo "building..." && sleep 15 && echo done
