@@ -1,0 +1,21 @@
+name: specs
+
+on: workflow_dispatch
+
+jobs:
+  spec:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [ubuntu-latest, ubuntu-24.04, ubuntu-22.04, ubuntu-20.04]
+    runs-on: ${{ matrix.image }}
+    steps:
+      - name: What did I actually get
+        run: |
+          echo "label   : ${{ matrix.image }}"
+          echo "release : $(lsb_release -ds)"
+          echo "kernel  : $(uname -r)"
+          echo "cpus    : $(nproc)"
+          echo "ram     : $(free -g | awk '/^Mem:/{print $2}') GB  ($(free -m | awk '/^Mem:/{print $2}') MB)"
+          echo "disk    : $(df -h / | awk 'NR==2{print $2" total, "$4" free"}')"
+          echo "arch    : $(uname -m)"
