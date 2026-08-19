@@ -1,0 +1,22 @@
+name: jobs-and-steps
+
+on: workflow_dispatch
+
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Which machine am I
+        run: hostname
+      - name: Write a note
+        run: echo "written by the first job" > note.txt
+      - name: Read it back
+        run: cat note.txt
+
+  second:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Which machine am I
+        run: hostname
+      - name: Look for the note the other job wrote
+        run: cat note.txt
