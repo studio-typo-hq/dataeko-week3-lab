@@ -6,8 +6,11 @@ jobs:
   first:
     runs-on: ubuntu-latest
     steps:
-      - name: Which machine am I
-        run: hostname
+      - name: Fingerprint this machine
+        run: |
+          echo "boot id: $(cat /proc/sys/kernel/random/boot_id)"
+          echo "uptime : $(cut -d. -f1 /proc/uptime) seconds"
+          echo "ip     : $(hostname -I | awk '{print $1}')"
       - name: Write a note
         run: echo "written by the first job" > note.txt
       - name: Read it back
@@ -16,7 +19,10 @@ jobs:
   second:
     runs-on: ubuntu-latest
     steps:
-      - name: Which machine am I
-        run: hostname
+      - name: Fingerprint this machine
+        run: |
+          echo "boot id: $(cat /proc/sys/kernel/random/boot_id)"
+          echo "uptime : $(cut -d. -f1 /proc/uptime) seconds"
+          echo "ip     : $(hostname -I | awk '{print $1}')"
       - name: Look for the note the other job wrote
         run: cat note.txt
